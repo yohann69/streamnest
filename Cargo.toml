@@ -1,0 +1,32 @@
+[package]
+name = "streamnest"
+version = "1.0.0"
+edition = "2021"
+description = "A friendly, portable wizard that sets up a fully automated home streaming stack (Docker, VPN, *arr apps, Plex/Jellyfin/Emby) on this computer or a remote one."
+license = "MIT"
+
+[dependencies]
+eframe = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+rand = "0.8"
+base64 = "0.22"
+pbkdf2 = "0.12"
+sha2 = "0.10"
+directories = "5"
+iana-time-zone = "0.1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
